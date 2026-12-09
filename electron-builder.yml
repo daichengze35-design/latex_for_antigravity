@@ -1,0 +1,49 @@
+appId: com.antigravitystudio.app
+productName: Antigravity Studio
+copyright: MIT Licensed
+
+directories:
+  output: release
+  buildResources: build
+
+# node-pty is a Node-API addon with per-platform prebuilds, which are ABI-stable
+# across Electron versions. electron-builder would otherwise try to compile it
+# against Electron's ABI, which fails on Windows with a winpty gyp error.
+npmRebuild: false
+
+files:
+  - out/**/*
+  - package.json
+
+# A .node binary cannot be loaded from inside an asar archive.
+asarUnpack:
+  - '**/node_modules/node-pty/**'
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  artifactName: ${productName}-${version}-${arch}-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Antigravity Studio
+
+portable:
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}
+
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.developer-tools
+
+linux:
+  target: [AppImage, deb]
+  category: Development

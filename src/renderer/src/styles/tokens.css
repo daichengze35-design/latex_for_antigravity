@@ -1,0 +1,75 @@
+/*
+ * Design tokens for the app chrome.
+ *
+ * The terminal itself is coloured by xterm.js (see TerminalView), not by these
+ * variables — these only style the thin layer around it. The dark palette uses
+ * a true black so the window is indistinguishable from a console.
+ *
+ * Accent is Antigravity's blue, not the orange of the Claude Code reference —
+ * the two apps sit side by side on this desktop and should not be confused.
+ */
+
+:root {
+  --font-ui: 'Cascadia Mono', Consolas, 'JetBrains Mono', 'SF Mono', Menlo,
+    'DejaVu Sans Mono', ui-monospace, monospace;
+  --font-size: 14px;
+  --radius: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #000000;
+  --panel-bg: #0b0b0c;
+  --elev: #141416;
+  --hover: #1e1f22;
+
+  --fg: #e3e3e3;
+  --fg-dim: #9a9a9f;
+  --faint: #34353a;
+
+  --border: #26272b;
+
+  --accent: #8ab4f8;
+  --accent-fg: #000000;
+  --accent-soft: rgba(138, 180, 248, 0.16);
+
+  --error: #ff7b72;
+  --success: #7ec699;
+
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --panel-bg: #f7f8fa;
+  --elev: #ffffff;
+  --hover: #eef0f4;
+
+  --fg: #1f1f23;
+  --fg-dim: #5f6066;
+  --faint: #d9dbe1;
+
+  --border: #e2e4ea;
+
+  --accent: #1a73e8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(26, 115, 232, 0.12);
+
+  --error: #b3261e;
+  --success: #2e7d4f;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
